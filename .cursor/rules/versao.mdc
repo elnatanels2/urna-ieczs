@@ -1,0 +1,18 @@
+---
+description: Cada alteração do sistema gera uma nova versão no rodapé do menu
+alwaysApply: true
+---
+
+# Versão do sistema
+
+A versão exibida no rodapé do menu está em `frontend/src/app/versao.ts`, na constante `VERSAO`.
+
+Cada alteração de um agente sobe o patch uma vez, na mesma entrega:
+
+- `1.0.0` passa a `1.0.1`
+- Major e minor só mudam se o usuário pedir
+- Não suba de novo se a única diferença da entrega for o número da versão
+
+```ts
+export const VERSAO = '1.0.1';
+```

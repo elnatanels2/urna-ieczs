@@ -1,0 +1,623 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+// Tom 40 é a cor primária no tema claro. #308050 é o verde da referência.
+$verde: map.merge(
+  mat.$green-palette,
+  (
+    0: #000000,
+    10: #062416,
+    20: #0c3d28,
+    25: #104a30,
+    30: #185836,
+    35: #246844,
+    40: #308050,
+    50: #4a9668,
+    60: #68b084,
+    70: #8ccaa4,
+    80: #b4e0c4,
+    90: #d8f2e2,
+    95: #e8f8ee,
+    98: #f4faf6,
+    99: #f8fcf9,
+    100: #ffffff,
+  )
+);
+
+$tema: (
+  color: (
+    theme-type: light,
+    primary: $verde,
+    tertiary: $verde,
+  ),
+  typography: Roboto,
+  density: 0,
+);
+
+html {
+  height: 100%;
+  @include mat.theme($tema);
+  @include mat.theme-overrides((
+    background: #f4faf6,
+    surface: #ffffff,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #ffffff,
+    surface-container: #ffffff,
+    surface-container-high: #ffffff,
+    surface-container-highest: #ffffff,
+    on-primary: #ffffff,
+  ));
+}
+
+@include mat.color-variants-backwards-compatibility(
+  mat.define-theme((
+    color: (
+      theme-type: light,
+      primary: $verde,
+      tertiary: $verde,
+    ),
+  ))
+);
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+app-root {
+  display: block;
+  min-height: 100%;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+  gap: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.app-conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu {
+  position: sticky;
+  top: 16px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  height: calc(100vh - 32px);
+  padding: 18px 14px 14px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: #14633a;
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgb(12 61 40 / 22%);
+  transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+.menu.recolhido {
+  width: 92px;
+}
+
+.menu-topo {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.menu-logo {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.menu-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.5);
+}
+
+.menu.recolhido .menu-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.logo-urna {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+}
+
+.logo-urna img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.5);
+}
+
+.menu-toggle {
+  position: absolute;
+  top: 24px;
+  right: -26px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #14633a;
+  box-shadow: 0 4px 12px rgb(12 61 40 / 24%);
+  cursor: pointer;
+}
+
+.menu-toggle .material-icons {
+  font-size: 20px;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.menu-nav a,
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: rgb(255 255 255 / 82%);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-nav a .material-icons,
+.menu-usuario > .material-icons {
+  flex: 0 0 auto;
+  font-size: 22px;
+}
+
+.menu-nav a:hover {
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+}
+
+.menu-nav a.ativo {
+  background: #308050;
+  color: #ffffff;
+}
+
+.rotulo {
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.menu.recolhido .rotulo,
+.menu.recolhido .menu-sair {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-rodape {
+  margin-top: auto;
+}
+
+.menu-usuario {
+  padding-top: 12px;
+}
+
+.menu-versao {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.menu-usuario .rotulo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.menu-usuario strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.menu-usuario small {
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.75rem;
+}
+
+.menu-sair {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.menu-sair:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.menu-sair .material-icons {
+  font-size: 20px;
+}
+
+.teclado .mat-mdc-button-base {
+  width: 100%;
+  min-height: 3.2rem;
+  font-size: 1.1rem;
+}
+
+.aviso {
+  color: #9a3412;
+}
+
+.aviso-voto {
+  margin: 0.75rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #9a3412;
+}
+
+.numero {
+  font-size: 4rem;
+  letter-spacing: 0.4rem;
+  margin: 0;
+}
+
+.fim {
+  text-align: center;
+}
+
+.fim-titulo {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 1.1;
+}
+
+.fim-deposito {
+  margin: 1rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fim-linha {
+  margin: 0.75rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.candidato-atual {
+  text-align: center;
+}
+
+.nome-candidato {
+  margin: 0.4rem 0 0;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.cargo-candidato {
+  margin: 0.35rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.dicas {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lista-menor {
+  font-size: 0.95rem;
+}
+
+.opcao {
+  margin: 0.25rem 0;
+}
+
+.chapa-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.chapa-grade article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.foto-chapa {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.foto-chapa.foto-vazia {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.nome-chapa {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.cargo-chapa {
+  font-size: 0.95rem;
+}
+
+.foto-candidato {
+  display: block;
+  width: 16rem;
+  height: 16rem;
+  margin: 0.5rem auto 0.75rem;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.foto-vazia {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  background: #e5e7eb;
+  font-size: 4rem;
+}
+
+.voto-sim,
+.voto-nao,
+.voto-branco {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voto-sim {
+  border: 2px solid #1b7f4e;
+  background: #e8f8ee;
+  color: #0c3d28;
+}
+
+.voto-sim.ativo {
+  background: #1b7f4e;
+  color: #fff;
+}
+
+.voto-nao {
+  border: 2px solid #da1e28;
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.voto-nao.ativo {
+  background: #da1e28;
+  color: #fff;
+}
+
+.voto-branco {
+  border: 2px solid #d4d4d4;
+  background: #fff;
+  color: #111;
+}
+
+.voto-branco.ativo {
+  border-color: #111;
+  box-shadow: inset 0 0 0 2px #111;
+}
+
+.voto-selo {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.barra-trilho {
+  height: 1.25rem;
+  background: #f3f4f6;
+  border-radius: 999px;
+}
+
+.barra {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.barra .sim { background: #1b7f4e; }
+.barra .nao { background: #da1e28; }
+.barra .branco { background: #d4d4d4; }
+
+.validador {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.cupom {
+  box-sizing: border-box;
+  width: 80mm;
+  max-width: 100%;
+  margin: 0.5rem auto;
+  padding: 4mm 3mm;
+  background: #fff;
+  color: #111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  border: 1px dashed #111;
+}
+
+.cupom p,
+.cupom small {
+  display: block;
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.cupom .titulo {
+  margin-bottom: 6px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.boletim-a4 {
+  box-sizing: border-box;
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 16px auto;
+  padding: 16mm;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 0 0 1px #d4d4d4;
+}
+
+.boletim-a4 h2,
+.boletim-a4 p {
+  margin: 0 0 8px;
+}
+
+.boletim-a4 h2 {
+  letter-spacing: 0.04em;
+}
+
+.boletim-a4 .miudo {
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.boletim-a4 h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+
+.cupom .linha-assinatura,
+.boletim-a4 .linha-assinatura {
+  width: 220px;
+  margin: 22px 0 2px;
+  padding-top: 4px;
+  border-top: 1px solid #111;
+}
+
+@page {
+  size: 80mm 140mm;
+  margin: 2mm;
+}
+
+@page a4 {
+  size: A4;
+  margin: 12mm;
+}
+
+html.folha-a4 {
+  page: a4;
+}
+
+@media print {
+  .menu,
+  .teclado,
+  .no-print {
+    display: none !important;
+  }
+
+  html:not(.folha-a4),
+  html:not(.folha-a4) body,
+  html:not(.folha-a4) app-root,
+  html:not(.folha-a4) .urna,
+  html:not(.folha-a4) .display {
+    display: block;
+    width: 76mm;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  html:not(.folha-a4) .logo-urna,
+  html:not(.folha-a4) .display > header {
+    display: none !important;
+  }
+
+  html:not(.folha-a4) .cupom {
+    width: 76mm;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  html:not(.folha-a4) .cupom,
+  html:not(.folha-a4) .cupom p,
+  html:not(.folha-a4) .cupom small,
+  html:not(.folha-a4) .cupom .validador {
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .app-shell {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  .boletim-a4 {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}

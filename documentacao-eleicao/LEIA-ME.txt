@@ -1,0 +1,9 @@
+Para anexar à documentação da eleição (versão 1.0.19):
+
+1. Explicacao-do-sistema-e-auditoria.pdf
+   Explicação em linguagem comum, a auditoria completa e, em anexo, as tabelas e o código-fonte.
+
+2. codigos-fonte.zip
+   Os mesmos códigos, em pastas, para arquivar ou abrir no computador.
+
+O PDF não substitui a ata, a zerésima impressa, os papéis da urna nem o boletim assinado.

@@ -1,0 +1,32 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "TM-T20.PPD"
+*Manufacturer: "EPSON"
+*Product: "(TM-T20)"
+*ModelName: "EPSON TM-T20"
+*ShortNickName: "EPSON TM-T20"
+*NickName: "EPSON TM-T20"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+*cupsVersion: 2.0
+*cupsManualCopies: True
+*cupsFilter: "application/vnd.cups-raw 0 -"
+*cupsFilter: "application/octet-stream 0 -"
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: Roll80
+*PageSize Roll80/80mm: "<</PageSize[204 842]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+*DefaultImageableArea: Roll80
+*ImageableArea Roll80/80mm: "0 0 204 842"
+*DefaultPaperDimension: Roll80
+*PaperDimension Roll80/80mm: "204 842"
